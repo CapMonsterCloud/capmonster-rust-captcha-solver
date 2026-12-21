@@ -1,21 +1,38 @@
-//! Run: `CAPMONSTER_API_KEY=<key> cargo run --example recaptcha_v2`
-
 use capmonstercloud_client::requests::RecaptchaV2Request;
 use capmonstercloud_client::{CapMonsterClient, ClientOptions};
 
 #[tokio::main]
 async fn main() -> capmonstercloud_client::Result<()> {
-    let api_key = std::env::var("CAPMONSTER_API_KEY").expect("set CAPMONSTER_API_KEY");
+    // The API key is read from the CAPMONSTER_API_KEY environment variable
+    let api_key = std::env::var("CAPMONSTER_API_KEY").expect("CAPMONSTER_API_KEY is not set");
     let client = CapMonsterClient::new(ClientOptions::new(api_key))?;
 
-    println!("balance: {}", client.get_balance().await?);
+    // Basic example without a proxy
+    // CapMonster Cloud uses its own proxies automatically
+    let request = RecaptchaV2Request::new(
+        "https://yourwebsite.com/page-with-recaptcha",
+        "your-website-key",
+    );
+
+    // Example with your own proxy
+    // Uncomment this block if you want to use your own proxy
+    /*
+    use capmonstercloud_client::{ProxyInfo, ProxyType};
+
+    let proxy =
+        ProxyInfo::new(ProxyType::Http, "123.45.67.89", 8080).with_auth("username", "password");
 
     let request = RecaptchaV2Request::new(
-        "https://lessons.zennolab.com/captchas/recaptcha/v2_simple.php?level=high",
-        "6Lcg7CMUAAAAANphynKgn9YAgA4tQ2KI_iqRyTwd",
-    );
+        "https://yourwebsite.com/page-with-recaptcha",
+        "your-website-key",
+    )
+    .with_proxy(proxy);
+    */
+
+    // Optionally check the balance
+    println!("Balance: {}", client.get_balance().await?);
+
     let solved = client.solve_captcha(&request).await?;
-    println!("{}", solved.solution);
-    println!("cost: {:?}", solved.cost);
+    println!("Solution: {}", solved.solution);
     Ok(())
 }

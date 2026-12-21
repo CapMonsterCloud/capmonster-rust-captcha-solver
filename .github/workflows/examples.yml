@@ -1,0 +1,43 @@
+name: Examples check
+
+on:
+  pull_request:
+    paths:
+      - 'examples/**'
+      - '.github/workflows/examples.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'examples/**'
+      - '.github/workflows/examples.yml'
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the examples manifest
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          with open("examples/index.json", encoding="utf-8") as f:
+              manifest = json.load(f)
+          if not isinstance(manifest, dict):
+              sys.exit("examples/index.json must be a flat JSON object")
+          missing = [f"{k}: {v}" for k, v in manifest.items()
+                     if not isinstance(v, str) or not os.path.isfile(v)]
+          if missing:
+              sys.exit("manifest entries that point to missing files:\n" + "\n".join(missing))
+          print(f"examples/index.json: {len(manifest)} entries, all files exist")
+          PY
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      # Every examples/*.rs is a cargo example built against the SDK in this checkout.
+      - run: cargo fmt --check
+      - run: cargo check --examples
+      - run: cargo clippy --examples -- -D warnings

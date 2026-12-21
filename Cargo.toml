@@ -11,7 +11,7 @@ homepage = "https://capmonster.cloud"
 documentation = "https://docs.rs/capmonstercloud-client"
 keywords = ["captcha", "captcha-solver", "capmonster", "recaptcha", "2captcha-alternative"]
 categories = ["api-bindings", "asynchronous"]
-exclude = [".github/"]
+exclude = [".github/", "examples/"]
 
 [dependencies]
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
