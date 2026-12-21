@@ -10,7 +10,6 @@ on:
     paths-ignore:
       - 'examples/**'
       - '.github/workflows/examples.yml'
-      - '.github/workflows/docs-rebuild.yml'
   workflow_dispatch:
 
 concurrency:
