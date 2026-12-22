@@ -6,6 +6,10 @@ name: Release
 on:
   push:
     branches: [main]
+    # Examples-only changes never release anything
+    paths-ignore:
+      - 'examples/**'
+      - '.github/workflows/examples.yml'
   workflow_dispatch:
 
 concurrency:
