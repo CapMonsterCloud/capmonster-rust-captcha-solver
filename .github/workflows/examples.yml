@@ -4,11 +4,17 @@ on:
   pull_request:
     paths:
       - 'examples/**'
+      - 'src/**'
+      - 'Cargo.toml'
+      - '.github/scripts/run_examples.py'
       - '.github/workflows/examples.yml'
   push:
     branches: [main]
     paths:
       - 'examples/**'
+      - 'src/**'
+      - 'Cargo.toml'
+      - '.github/scripts/run_examples.py'
       - '.github/workflows/examples.yml'
 
 env:
@@ -41,3 +47,5 @@ jobs:
       - run: cargo fmt --check
       - run: cargo check --examples
       - run: cargo clippy --examples -- -D warnings
+      - name: Run every example against a mock API
+        run: python3 .github/scripts/run_examples.py
