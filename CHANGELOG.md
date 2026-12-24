@@ -4,6 +4,11 @@ All notable changes to this crate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/)
 (while the major version is 0, a breaking change bumps the **minor** number).
 
+## [0.3.2]
+
+### Added
+- Documentation and usage example for the `poizon_3x2` recognition module of `ComplexImageTask`.
+
 ## [0.3.1]
 
 ### Changed

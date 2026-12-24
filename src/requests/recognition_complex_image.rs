@@ -18,7 +18,7 @@ pub struct RecognitionMetadata {
     /// Name of the recognition module. Modules documented today: `shein`, `MathSum`, `dli`,
     /// `bls_3x3` (needs `task_argument`), `baidu`, `betpunch_3x3_rotate`, `bills_audio` (needs
     /// `payload_type = Audio`), `oocl_rotate_new`, `oocl_rotate_double_new`,
-    /// `portugal_text_find_icon` (needs `task_argument`).
+    /// `portugal_text_find_icon` (needs `task_argument`), `poizon_3x2` (exactly seven images).
     #[serde(rename = "Task")]
     pub task: String,
     /// Module argument, e.g. the number to find for `bls_3x3` (`"123"`) or the instruction text
@@ -56,7 +56,12 @@ impl RecognitionMetadata {
 /// answer kind: `shein` (click coordinates), `MathSum` (text), `dli` (text), `bls_3x3`
 /// (grid, needs `TaskArgument`), `baidu`, `oocl_rotate_new`, `oocl_rotate_double_new`,
 /// `betpunch_3x3_rotate` (rotation angles), `portugal_text_find_icon` (needs `TaskArgument`),
-/// `bills_audio` (audio, `PayloadType = Audio`). Most modules take exactly one image.
+/// `bills_audio` (audio, `PayloadType = Audio`), `poizon_3x2` (grid 3x2 with a word image).
+/// Most modules take exactly one image.
+///
+/// `poizon_3x2` takes exactly seven images: the word image, then grid cells 1-6 (left to
+/// right, top to bottom, the empty cell included). The solution holds `answer` with the number
+/// of the matching cell (1-6) and `metadata.AnswerType = NumericArray`.
 #[derive(Debug, Clone, Serialize)]
 pub struct RecognitionComplexImageTaskRequest {
     /// Base64-encoded images (without a `data:...;base64,` prefix); at least one.
