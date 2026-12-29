@@ -4,6 +4,11 @@ All notable changes to this crate are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/)
 (while the major version is 0, a breaking change bumps the **minor** number).
 
+## [0.3.3]
+
+### Added
+- Optional `chlOptScript` parameter of the Cloudflare Challenge (token) task (`TurnstileChallengeToken::with_chl_opt_script`).
+
 ## [0.3.2]
 
 ### Added

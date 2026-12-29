@@ -69,6 +69,11 @@ pub struct TurnstileChallengeToken {
     /// Link to the captcha script.
     #[serde(rename = "apiJsUrl", skip_serializing_if = "Option::is_none")]
     pub api_js_url: Option<String>,
+    /// Base64 of the `<script>` tag (with its content) of the Challenge page that sets the
+    /// `window._cf_chl_opt` object. If omitted, the task is solved using `pageAction`,
+    /// `data` and `pageData`.
+    #[serde(rename = "chlOptScript", skip_serializing_if = "Option::is_none")]
+    pub chl_opt_script: Option<String>,
 }
 
 impl TurnstileChallengeToken {
@@ -85,6 +90,7 @@ impl TurnstileChallengeToken {
             page_data: page_data.into(),
             proxy: None,
             api_js_url: None,
+            chl_opt_script: None,
         }
     }
 
@@ -95,6 +101,11 @@ impl TurnstileChallengeToken {
 
     pub fn with_api_js_url(mut self, value: impl Into<String>) -> Self {
         self.api_js_url = Some(value.into());
+        self
+    }
+
+    pub fn with_chl_opt_script(mut self, value: impl Into<String>) -> Self {
+        self.chl_opt_script = Some(value.into());
         self
     }
 }
@@ -359,6 +370,25 @@ mod tests {
                    "pageData": "pdata", "apiJsUrl": "https://challenges.cloudflare.com/api.js",
                    "proxyType": "http", "proxyAddress": "1.2.3.4", "proxyPort": 8080,
                    "proxyLogin": "u", "proxyPassword": "p"})
+        );
+    }
+
+    #[test]
+    fn challenge_token_with_chl_opt_script() {
+        let task = TurnstileRequest::new(
+            "https://example.com",
+            "0x4A",
+            TurnstileChallengeToken::new("managed", "UA", "cdata", "pdata")
+                .with_chl_opt_script("PHNjcmlwdD4="),
+        )
+        .to_task()
+        .unwrap();
+        assert_eq!(
+            task,
+            json!({"type": "TurnstileTask", "websiteURL": "https://example.com",
+                   "websiteKey": "0x4A", "cloudflareTaskType": "token",
+                   "pageAction": "managed", "userAgent": "UA", "data": "cdata",
+                   "pageData": "pdata", "chlOptScript": "PHNjcmlwdD4="})
         );
     }
 
