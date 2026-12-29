@@ -17,7 +17,9 @@ async fn main() -> capmonstercloud_client::Result<()> {
             "userAgentPlaceholder",
             "your-data",
             "your-page-data",
-        ),
+        )
+        // Optional: base64 of the <script> tag that sets window._cf_chl_opt
+        .with_chl_opt_script("your-base64-chl-opt-script"),
     );
 
     // Example with your own proxy
@@ -37,6 +39,7 @@ async fn main() -> capmonstercloud_client::Result<()> {
             "your-data",
             "your-page-data",
         )
+        .with_chl_opt_script("your-base64-chl-opt-script")
         .with_proxy(proxy),
     );
     */
